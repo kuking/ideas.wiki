@@ -1,0 +1,66 @@
+```
+$ joinfs mount /path/to/one-of-the-volumes
+joined /path/to/disk1  {disk1} [..6a664faf87]
+joined /path/to/disk2  {disk2} [..8229e7e4b0]
+joined /path/to/disk3  {disk3} [..be83923215]
+missing /path/to/disk4  {disk4} [..ca601d3fe2]
+```
+
+$ joinfs check
+{disk1} metadata ok
+{disk2} metadata ok
+{disk3} metadata was outdated, updated.
+{disk4} is missing
+checking integrity 1/20000~ .. done
+-> path/to/file does not satisfies ncopies (expected 2, has 1 in {disk1})
+-> path/to/another-file does not satisfied location rule (not in {disk3})
+
+$ joinfs sync
+-> path/to/another-file does not satisfied ncopies rule (expected 3, has 2)
+   copying from {disk1} to {disk2}
+-> out-of-sync path/to/file
+   copying newer from {disk1} to {disk2}
+-> /path/to/video disk rule not satisfied
+   copying to {disk2}
+-> /path/to/file has a copy in {disk4} but disk is deprecated
+   copying to {disk3}
+- all files are sync now
+
+$ joinfs clean
+-> /path/to/file has more copies than required by current 
+   deleting from {disk1}
+   deleting from {disk2}
+- space is used in an optimus way
+
+$ joinfs stats
+-> disk1 has 10GB (80% used) with 232 files
+-> disk2 has 25GB (80% used) with 232 files
+-> disk3 has 5GB  (10% used) with 23 files
+-> disk4 is missing
+
+$ joinfs set balance=size
+$ joinfs set balance=files
+$ joinfs set balance=percentaje
+
+$ joinfs rebalance
+balance policy is 'size'
+-> moving path/to/file2 from {disk1} to {disk2}
+-> moving path/to/file3 from {disk1} to {disk2}
+-> moving path/to/file4 from {disk1} to {disk2}
+-> no more change can make the balance smaller
+
+$ joinfs add    /path/to/disk-one /path/to/new/disk
+-> disk added to joinfs
+$ joinfs remove /path/to/disk-one /path/to/old/disk
+-> deleting joinfs rules:
+	-> disk: {disk}, deprecated: true
+
+$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-two
+$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-three
+$ joinfs rule add /path/to/disk-one --pattern=*.avi --ncopies=1
+$ joinfs rule add /path/to/disk-one --pattern=*.txt --ncopies=*
+$ joinfs rule add /path/to/disk-one --disk=disk2 --deprecated
+
+$ joinfs rule list /path/to/disk-one
+$ joinfs rule del  /path/to/disk-one --ruleno 4
+$ joinfs rule del /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-two
