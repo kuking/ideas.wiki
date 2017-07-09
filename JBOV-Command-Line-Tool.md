@@ -1,12 +1,21 @@
 Examples of using the command line tool:
 
+### Creating:
+```
+$ jbov create jbov_name vol1_name:/mnt/vol1 vol2_name:/mnt/vol2 [...]
+-> created {jbov_name:~3d4a}
+-> added {vol1_name:~4fe3196481:/mnt/vol1}
+-> added {vol2_name:~a85d86bc2a:/mnt/vol2}
+-> set default rule: pattern=* ncopies=2
+```
+
 ### Mounting:
 ```
 $ jbov mount /path/to/one-of-the-volumes /mnt/stash
-online /path/to/disk1  {vol1:Hitachi_2TB:~423ae9c8bf}
-online /path/to/disk2  {vol2:Seagate_1TB:~8229e7e4b0}
-online /path/to/disk3  {vol3:Portable1TB:~be83923215}
-offline /path/to/disk4  {vol4:Old512GB:~ca601d3fe2}
+online /path/to/disk1  {Hitachi_2TB:~423ae9c8bf}
+online /path/to/disk2  {Seagate_1TB:~8229e7e4b0}
+online /path/to/disk3  {Portable1TB:~be83923215}
+offline /path/to/disk4  {Old512GB:~ca601d3fe2}
 ```
 
 ### Checking:
