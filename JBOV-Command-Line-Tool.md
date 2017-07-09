@@ -3,62 +3,67 @@ Examples of using the command line tool:
 ### Mounting:
 ```
 $ jbov mount /path/to/one-of-the-volumes /mnt/stash
-joined /path/to/disk1  {disk1} [..6a664faf87]
-joined /path/to/disk2  {disk2} [..8229e7e4b0]
-joined /path/to/disk3  {disk3} [..be83923215]
-missing /path/to/disk4  {disk4} [..ca601d3fe2]
+online /path/to/disk1  {vol1:Hitachi_2TB:~423ae9c8bf}
+online /path/to/disk2  {vol2:Seagate_1TB:~8229e7e4b0}
+online /path/to/disk3  {vol3:Portable1TB:~be83923215}
+offline /path/to/disk4  {vol4:Old512GB:~ca601d3fe2}
 ```
 
 ### Checking:
 ```
 $ jbov check
-{disk1} metadata ok
-{disk2} metadata ok
-{disk3} metadata was outdated, updated.
-{disk4} is missing
+{vol1} metadata ok
+{vol2} metadata ok
+{vol3} metadata was outdated, updated.
+{vol4} is missing
 checking integrity 1/20000~ .. done
--> path/to/file does not satisfies ncopies (expected 2, has 1 in {disk1})
--> path/to/another-file does not satisfied location rule (not in {disk3})
+-> path/to/file does not satisfies ncopies (expected 2, has 1 in {vol1})
+-> path/to/another-file does not satisfied location rule (not in {vol3})
 ```
 
 ### Synchronisation
 ```
 $ jbov sync
 -> path/to/another-file does not satisfied ncopies rule (expected 3, has 2)
-   copying from {disk1} to {disk2}
+   copying from {vol1} to {vol2}
 -> out-of-sync path/to/file
-   copying newer from {disk1} to {disk2}
+   copying newer from {vol1} to {vol2}
 -> /path/to/video disk rule not satisfied
-   copying from {disk1} to {disk2}
--> /path/to/file has a copy in {disk4} but disk is deprecated
-   copying from {disk4} to {disk3}
+   copying from {vol1} to {vol2}
+-> /path/to/file has a copy in {vol4} but disk is deprecated
+   copying from {vol4} to {vol3}
 - all files are sync now
 ```
 
 ### Deleting files
-There is a caveat, if you delete one file from only one volumen (not via the Fuse FS), the nature of JoinFS will tend to assume the file needs consistency. So it will copy if again, therefore you can force delete a file with the command line tool:
+There is a caveat, if you delete one file from only one volumen (not via the Fuse FS), the nature of JBOV will tend to assume the file needs to be recovered from another volume to maintain consistency. So when deleting a file outside the Fuse mountpoint, the command line tool is required:
 ```
 $ jbov delete a-file-inside-a-volume-or-wihtin-fuse
 ```
-This will keep track of the deleted file and try not to recover it from other volumes (possibly offline ones too.)
+This command will remember that the file should not be recovered from other volumes copies. 
 
 ### Cleaning
+Not sure if this makes sense... TBD.
 The only command that will delete files.
 ```
 $ jbov clean
 -> /path/to/file has more copies than required by current ruleset
-   deleting from {disk1}
-   deleting from {disk2}
+   deleting from {vol1}
+   deleting from {vol2}
 - space is usage is optimal
 ```
 
 ### Stats
 ```
-$ jbov stats
--> disk1 has 10GB (80% used) with 232 files
--> disk2 has 25GB (80% used) with 232 files
--> disk3 has 5GB  (10% used) with 23 files
--> disk4 is missing
+$ jbov stats -d
+-> {vol1:Hitachi_2TB:~423ae9c8bf:/mnt/vol1} has 10GB (80% used) with 232 files
+-> {vol2:Seagate_1TB:~8229e7e4b0:/mnt/vol2} has 25GB (80% used) with 232 files
+-> {vol3:Portable1TB:~be83923215:/mnt/vol3} has 5GB  (10% used) with 23 files
+-> {vol4:Old512GB:~ca601d3fe2} is offline
+
+With the online devices, the redundancy rules are satisfied for 98% of the files. (Use -d for more details.)
+-> path/to/file.mkv ncopies rule not satified (expected 2, has 1)
+-> path/to/other.mkv ncopies rule not satified (expected 2, has 1)
 ```
 
 ### Balancing
@@ -77,22 +82,23 @@ balance policy is 'size'
 
 ### Adding and removing volumes
 ```
-$ jbov add    /path/to/disk-one /path/to/new/disk
--> disk added to joinfs
-$ jbov remove /path/to/disk-one /path/to/old/disk
--> deleting joinfs rules:
-	-> disk: {disk}, deprecated: true
+$ jbov add  jbov_name /path/to/new/disk vol_name
+-> volume {vol_name:~38a8ebf651:/mnt/vol3} added to {jbov_name:~4d4a:/mnt/jbov}
+
+$ jbov remove vol_name | $ jbov remove ~38a8ebf651 | $ jbov remove /mnt/vol3
+-> volume {vol_name:~38a8ebf651:/mnt/vol3} deleted from {jbov_name:~4d4a:/mnt/jbov}
+-> jbov sync is likely required.
 ```
 
 ### Redundancy Rules
 ```
-$ jbov rule add /path/to/disk1 --pattern=*.avi --at-least-a-copy-in disk2
-$ jbov rule add /path/to/disk2 --pattern=*.avi --at-least-a-copy-in disk3
-$ jbov rule add /mount/fuse    --pattern=*.avi --ncopies=1
-$ jbov rule add /path/to/disk3 --pattern=*.txt --ncopies=*
-$ jbov rule add /path/to/disk4 --disk=disk4 --deprecated
+$ jbov rule add jbov_name  --pattern=*.avi --at-least-a-copy-in disk2
+$ jbov rule add /mnt/a_vol --pattern=*.avi --at-least-a-copy-in disk3
+$ jbov rule add /mnt/jbob  --pattern=*.avi --ncopies=1
+$ jbov rule add jbov_name  --pattern=*.txt --ncopies=*
+$ jbov rule add jbov_name  --disk=disk4 --deprecated
 
-$ jbov rule list /path/to/disk-one
-$ jbov rule del  /path/to/disk-one --ruleno 4
-$ jbov rule del /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk2
+$ jbov rule list jbov_name
+$ jbov rule del  jbov_name  --ruleno 4
+$ jbov rule del  /mnt/a_vol --pattern=*.avi --at-least-a-copy-in disk2
 ```
