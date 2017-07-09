@@ -59,7 +59,10 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 It is an optional module that can be used to mount all the volumes together, and see them as a joined filesystem. When creating new files, It will follow the redundancy rules for them. But, given that the joinfs can be partially mounted, it does not force consistency. You have to manually trigger it, or ask for a report.
 
 ## the joinfs command line tool
-It can be used to set rules, and more importantly, to verify and enforce redundancy rules. Because JoinFS can be partially mounted, this is a way to manually enforce consistency, i.e. after using underlying volumes, or adding or removing [see the command line examples here](JoinFS-Command-Line-Tool)
+It can be used to set rules, and more importantly, to verify and enforce redundancy rules. Because JoinFS can be partially mounted, this is a way to manually enforce consistency, i.e. after using underlying volumes, or adding or removing [see the command line examples here](JoinFS-Command-Line-Tool).
+
+### Internals, metadata
+So far the data structure for the metadata files can be seen [here](JoinFS-Metadata-Format).
 
 # Feedback welcome
 email, chat, me. Thanks for reading!
