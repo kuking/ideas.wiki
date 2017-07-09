@@ -14,7 +14,7 @@ _You can skip to the next section, the following considers alternative solutions
 
 # The (Lazy?) solution
 
->  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in multiple volumes based on user defined rules. Disks don't need to be mounted all the time or at the same time.
+>  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in multiple volumes based on user defined rules. Disks don't need to be mounted all the time or at the same time. Frictionless, no need to empty a volume to add it to a JoinFS, its contents will become part of the 'Joined' filesystem.
 
 a visual example:
 
