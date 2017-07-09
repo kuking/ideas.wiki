@@ -1,4 +1,5 @@
 # /.joinfs.metadata
+```
 {
   'disks': [
     {
@@ -24,6 +25,7 @@
     'path/to/other': {'t': 34343, pending: ['disk3']}
   ]		
 }
+```
 
 # /.joinfs.uniqid
 a one line text file with a uniq id, i.e. sha256:
