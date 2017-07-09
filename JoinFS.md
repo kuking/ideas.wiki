@@ -12,7 +12,7 @@ _You can skip to the next section, the following considers alternative solutions
 
 # The (Lazy?) solution
 
->  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in different volumes, based on user defined set of rules.
+>  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in multiple volumes, based on user defined set of rules.
 
 a visual example:
 
