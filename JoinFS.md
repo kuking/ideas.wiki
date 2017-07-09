@@ -45,6 +45,7 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 * Because files are relatively smaller than the disks, it is possible to maximise the utilisation of disks space.
 * Easy to replace disks, just copy the contents to a new disk, or just remove the disk from the JoinFS and force a JoinFS sync.
 * It is absolutely fine to use the underlying file-system while JoinFS mounted and using it at the same time.
+* Can be easily used for off-premises backup.
 * Remote storage is a real possibility soon-ish.
 
 ## Cons
