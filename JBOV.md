@@ -66,7 +66,7 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 It is an optional module that can be used to mount all the volumes together, and see them as one. When creating new files, It will follow the redundancy rules. But, given that the JBOV can be partially mounted, it does not force consistency. You have to manually trigger it later if not all the volumes are online.
 
 ## the `$ jbov` command line tool
-It can be used to set rules, to verify and enforce redundancy rules. Because jbov can be partially mounted, this is a way to manually enforce consistency, i.e. after using underlying volumes, or adding or removing [see the command line examples here](JBOV-Command-Line-Tool).
+It can be used to create a jbov, to set rules, to verify and enforce redundancy rules. Because jbov can be partially mounted, this is a way to manually enforce consistency, i.e. after using underlying volumes, or adding or removing [see the command line examples here](JBOV-Command-Line-Tool).
 
 ### Internals, metadata
 So far the data structure for the metadata files can be seen [here](JBOV-Metadata-Format).
