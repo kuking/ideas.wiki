@@ -29,9 +29,9 @@ $ joinfs sync
 -> out-of-sync path/to/file
    copying newer from {disk1} to {disk2}
 -> /path/to/video disk rule not satisfied
-   copying to {disk2}
+   copying from {disk1} to {disk2}
 -> /path/to/file has a copy in {disk4} but disk is deprecated
-   copying to {disk3}
+   copying from {disk4} to {disk3}
 - all files are sync now
 ```
 
@@ -42,7 +42,7 @@ $ joinfs clean
 -> /path/to/file has more copies than required by current ruleset
    deleting from {disk1}
    deleting from {disk2}
-- space is used in an optimus way
+- space is usage is optimal
 ```
 
 ### Stats
