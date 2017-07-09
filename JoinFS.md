@@ -14,7 +14,7 @@ _You can skip to the next section, the following considers alternative solutions
 
 # The (Lazy?) solution
 
->  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in multiple volumes, based on user defined set of rules. Disks don't need to be online all at the same time.
+>  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in multiple volumes based on user defined rules. Disks don't need to be mounted all the time or at the same time.
 
 a visual example:
 
