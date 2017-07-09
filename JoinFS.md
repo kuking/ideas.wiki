@@ -39,9 +39,9 @@ Unified filesystem will show:
 So, to put it simple, the files are spread in different volumes. The redundancy is achieved by duplicating files (like RAID1), but this simplicity adds its load of convenience: the underlying volumes continue to be normal volumes, you can go and grab files from them, or just copy files into it, without having to use JoinFS at all. In the previous example, {vol3} is the ISO images disk, you can set a rule specifying that all the ISO files have to have one copy that particular removable disk {disk3}, so it is easier for you to install a new server, you can grab the removable disk, knowing that JoinFS will keep a copy of all the isos there. This also works the other way around, you can copy new isos into the disk, and JoinFS will make redundant copies into other disks when the opportunity arises.
 
 ## Pros
-* You are using the trusted filesystems, i.e. fsck works. You don't need to mount every disk, you can just go there. JoinFS works 'on top' of it by keeping redundant copies.
-* Partially mounted is fine, and encouraged: adding or removing volumes, or even mounting the FS without all the volumes is possible, it does not triggers inconsistency or recovery scenarios.
-* Rule based system for file reducancy i.e. folder /new_movies/ should be copied in full to the 'removable' disk... "/family/" folder should keep at least three copies.
+* You are using trusted filesystems, i.e. fsck works. You don't need to mount every disk, you can just use the disk alone. JoinFS works 'on top'.
+* Partially mounted is fine, and encouraged: adding or removing volumes, or even mounting the JoinFS without all the volumes is possible, it does not triggers inconsistency or recovery scenarios.
+* Rule based system for redundancy control i.e. folder `/new_movies/` should be copied in full to the `{removable}` disk... `/family/` folder should keep at least three copies.
 * Because files are relatively smaller than the disks, it is possible to maximise the utilisation of all the disks.
 * Easy to replace disks, just copy the contents to a new one, or just remove the disk from the JoinFS and force a JoinFS sync.
 * It is absolutely fine to use the underlying file-system while JoinFS is working.
