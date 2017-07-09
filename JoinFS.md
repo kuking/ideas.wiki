@@ -8,7 +8,7 @@ _You can skip to the next section, the following considers alternative solutions
 * Do some manual rsync' scripts. Too manual.
 * Try to use ZFS or RAID by creating smaller but equally sized volumes i.e. 512GB, so a 2TB disk would have 4 volumes. This can get very complicated very quickly (have to be careful to maintain redundancy.).
 * Use BTFS... Well, yes... when it becomes stable ([status](https://btrfs.wiki.kernel.org/index.php/Status) page).
-* Use [CEPH](http://ceph.com), GFS, [Lustre](http://lustre.org)... All of them are not trivial to maintain, i.e. Adding or removing storage requires planning, most of the times you are a few servers, all disks have to be online, etc.
+* Use [CEPH](http://ceph.com), GFS, [Lustre](http://lustre.org)... All of them are not trivial to maintain, i.e. Adding or removing storage requires planning, most of the times you require a few servers, all the disks have to be online, etc.
 
 # The simple (Lazy?) solution
 
