@@ -1,5 +1,5 @@
 # The Problem
-After years, I have built a big collection of hard disks, neither ZFS or X-Raid will be useful for building a redundant storage, given all of them are mostly of different sizes. And I don't want to plug them all together, all the time. Still, I would like to have a redundant storage for my data-hoarding hobby. I'm not interested in high specs but more of a simple long-term solution using 'of the shelf' tools.
+After years, I have built a big collection of hard disks, neither ZFS or X-Raid will be useful for building a redundant storage, given all of them are mostly of different sizes. Neither, I don't want to plug all of them at the same time. Still, I would like to have a redundant storage for my data-hoarding hobby. I'm not interested in high specs but more of a simple long-term solution using 'of the shelf' tools.
 
 # Alternatives
 _You can skip to the next section, the following ponders alternatives._
