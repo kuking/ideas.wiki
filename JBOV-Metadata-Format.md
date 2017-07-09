@@ -1,5 +1,5 @@
-# /.joinfs.metadata
-The following file should be the same in every JoinFS volume. The `uniqid` is the same for the whole JoinFS set.
+# /.jbov.metadata
+The following file should be the same in every JBOV volume. The `uniqid` is the same for the whole JBOV set.
 ```
 {
   'cname': 'vault',
@@ -30,9 +30,9 @@ The following file should be the same in every JoinFS volume. The `uniqid` is th
 }
 ```
 
-# /.joinfs.uniqid
+# /.jbov.uniqid
 a one line text file with a uniqid for this particular volume:
 `8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87`
 
-# /.joinfs.lock
+# /.jbov.lock
 A simple lock file so a JoinFS set is not mounted twice at the same time.
