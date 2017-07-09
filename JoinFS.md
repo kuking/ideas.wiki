@@ -40,7 +40,7 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 
 ## Pros
 * You are using the trusted filesystems, i.e. fsck works. You don't need to mount every disk, you can just go there. JoinFS works 'on top' of it by keeping redundant copies.
-* Adding or removing volumes, or even mounting the FS without all the volumes is possible, it does not triggers inconsistency or recovery scenarios.
+* Partially mounted is fine, and encouraged: adding or removing volumes, or even mounting the FS without all the volumes is possible, it does not triggers inconsistency or recovery scenarios.
 * Rule based system for file reducancy i.e. folder /new_movies/ should be copied in full to the 'removable' disk... "/family/" folder should keep at least three copies.
 * Because files are relatively smaller than the disks, it is possible to maximise the utilisation of all the disks.
 * Easy to replace disks, just copy the contents to a new one, or just remove the disk from the JoinFS and force a JoinFS sync.
@@ -53,3 +53,13 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 * Synchronisation is not transparent (actually a feature!)
 * No snapshots, no compression, no encryption. All these features are left to the underlying volume.
 
+# Only Two Moving Parts: a Fuse module and a command line tool
+
+## Fuse Module
+It is an optional module that can be used to mount all the volumes together, and see an joined representation.
+When creating new files, It will follow the rules for duplicating them.
+But, given that the joinfs can be partially mounted, it does not force consistency.
+
+## the joinfs command line tool
+It can be used to set rules, and more importantly, to verify and enforce redundancy rules. Because JoinFS can be partially mounted, this is a way to manually trigger the de-duplication. [see the command line examples here|joinfs:sh]
+The redundancy is meant to be enforced when all the volu
