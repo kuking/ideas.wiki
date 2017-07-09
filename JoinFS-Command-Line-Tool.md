@@ -79,13 +79,13 @@ $ joinfs remove /path/to/disk-one /path/to/old/disk
 
 ### Redundancy Rules
 ```
-$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-two
-$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-three
+$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk2
+$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk3
 $ joinfs rule add /path/to/disk-one --pattern=*.avi --ncopies=1
 $ joinfs rule add /path/to/disk-one --pattern=*.txt --ncopies=*
-$ joinfs rule add /path/to/disk-one --disk=disk2 --deprecated
+$ joinfs rule add /path/to/disk-one --disk=disk4 --deprecated
 
 $ joinfs rule list /path/to/disk-one
 $ joinfs rule del  /path/to/disk-one --ruleno 4
-$ joinfs rule del /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-two
+$ joinfs rule del /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk2
 ```
