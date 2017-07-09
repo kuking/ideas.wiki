@@ -42,26 +42,24 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 * You are using trusted filesystems, i.e. fsck works. You don't need to mount every disk, you can just use the disk alone. JoinFS works 'on top'.
 * Partially mounted is fine, and encouraged: adding or removing volumes, or even mounting the JoinFS without all the volumes is possible, it does not triggers inconsistency or recovery scenarios.
 * Rule based system for redundancy control i.e. folder `/new_movies/` should be copied in full to the `{removable}` disk... `/family/` folder should keep at least three copies.
-* Because files are relatively smaller than the disks, it is possible to maximise the utilisation of all the disks.
-* Easy to replace disks, just copy the contents to a new one, or just remove the disk from the JoinFS and force a JoinFS sync.
-* It is absolutely fine to use the underlying file-system while JoinFS is working.
+* Because files are relatively smaller than the disks, it is possible to maximise the utilisation of disks space.
+* Easy to replace disks, just copy the contents to a new disk, or just remove the disk from the JoinFS and force a JoinFS sync.
+* It is absolutely fine to use the underlying file-system while JoinFS mounted and using it at the same time.
 * Remote storage is a real possibility soon-ish.
 
 ## Cons
 * It is not meant to be IO intensive, but if you need IO you are free to use the underlying volumen.
 * It does simple data duplication, this means, you get half the storage you put into.
 * Synchronisation is not transparent (actually a feature!)
-* No snapshots, no compression, no encryption. All these features are left to the underlying volume.
+* No snapshots, no compression, no encryption. All these features are left to the underlying filesystem.
 
 # Only Two Moving Parts
 
 ## Fuse Module
-It is an optional module that can be used to mount all the volumes together, and see an joined representation.
-When creating new files, It will follow the rules for duplicating them.
-But, given that the joinfs can be partially mounted, it does not force consistency.
+It is an optional module that can be used to mount all the volumes together, and see them as a joined filesystem. When creating new files, It will follow the redundancy rules for them. But, given that the joinfs can be partially mounted, it does not force consistency. You have to manually trigger it, or ask for a report.
 
 ## the joinfs command line tool
-It can be used to set rules, and more importantly, to verify and enforce redundancy rules. Because JoinFS can be partially mounted, this is a way to manually trigger the de-duplication. [see the command line examples here|joinfs:sh]
+It can be used to set rules, and more importantly, to verify and enforce redundancy rules. Because JoinFS can be partially mounted, this is a way to manually enforce consistency, i.e. after using underlying volumes, or adding or removing [see the command line examples here|joinfs:sh]
 
 # Feedback welcome
 email, chat, me. Thanks for reading!
