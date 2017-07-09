@@ -35,6 +35,13 @@ $ joinfs sync
 - all files are sync now
 ```
 
+### Deleting files
+There is a caveat, if you delete one file from only one volumen (not via the Fuse FS), the nature of JoinFS will tend to assume the file needs consistency. So it will copy if again, therefore you can force delete a file with the command line tool:
+```
+$ joinfs delete a-file-inside-a-volume-or-wihtin-fuse
+```
+This will keep track of the deleted file and try not to recover it from other volumes (possibly offline ones too.)
+
 ### Cleaning
 The only command that will delete files.
 ```
@@ -79,11 +86,11 @@ $ joinfs remove /path/to/disk-one /path/to/old/disk
 
 ### Redundancy Rules
 ```
-$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk2
-$ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk3
-$ joinfs rule add /path/to/disk-one --pattern=*.avi --ncopies=1
-$ joinfs rule add /path/to/disk-one --pattern=*.txt --ncopies=*
-$ joinfs rule add /path/to/disk-one --disk=disk4 --deprecated
+$ joinfs rule add /path/to/disk1 --pattern=*.avi --at-least-a-copy-in disk2
+$ joinfs rule add /path/to/disk2 --pattern=*.avi --at-least-a-copy-in disk3
+$ joinfs rule add /mount/fuse    --pattern=*.avi --ncopies=1
+$ joinfs rule add /path/to/disk3 --pattern=*.txt --ncopies=*
+$ joinfs rule add /path/to/disk4 --disk=disk4 --deprecated
 
 $ joinfs rule list /path/to/disk-one
 $ joinfs rule del  /path/to/disk-one --ruleno 4
