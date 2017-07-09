@@ -1,8 +1,8 @@
 # The Problem
-After years, I have built a big collection of hard disks, neither ZFS or X-Raid will be useful for building a redundant storage, given all of them are mostly of different sizes. Neither, I don't want to plug all of them at the same time. Still, I would like to have a redundant storage for my data-hoarding hobby. I'm not interested in high specs but more of a simple long-term solution using 'of the shelf' tools.
+After years, I have built a big collection of hard disks, neither ZFS or X-Raid will be useful for building a redundant storage, given all of them are mostly of different sizes. Neither, I don't want to plug all of them at the same time. Still, I would like to have a redundant storage for my data-hoarding hobby. I'm not interested in high specs but more of a simple long-term solution using 'of the shelf' spares.
 
 # Alternatives
-_You can skip to the next section, the following ponders alternatives._
+_You can skip to the next section, the following considers alternative solutions._
 
 * Buy more disks of the same size. I can't justify it, given all the relatively useful disks I have laying around.
 * Do some manual rsync' scripts. Too manual.
