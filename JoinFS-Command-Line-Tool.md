@@ -1,11 +1,16 @@
+Examples of using the command line tool:
+
+### Mounting:
 ```
-$ joinfs mount /path/to/one-of-the-volumes
+$ joinfs mount /path/to/one-of-the-volumes /mnt/stash
 joined /path/to/disk1  {disk1} [..6a664faf87]
 joined /path/to/disk2  {disk2} [..8229e7e4b0]
 joined /path/to/disk3  {disk3} [..be83923215]
 missing /path/to/disk4  {disk4} [..ca601d3fe2]
 ```
 
+### Checking:
+```
 $ joinfs check
 {disk1} metadata ok
 {disk2} metadata ok
@@ -14,7 +19,10 @@ $ joinfs check
 checking integrity 1/20000~ .. done
 -> path/to/file does not satisfies ncopies (expected 2, has 1 in {disk1})
 -> path/to/another-file does not satisfied location rule (not in {disk3})
+```
 
+### Synchronisation
+```
 $ joinfs sync
 -> path/to/another-file does not satisfied ncopies rule (expected 3, has 2)
    copying from {disk1} to {disk2}
@@ -25,19 +33,29 @@ $ joinfs sync
 -> /path/to/file has a copy in {disk4} but disk is deprecated
    copying to {disk3}
 - all files are sync now
+```
 
+### Cleaning
+The only command that will delete files.
+```
 $ joinfs clean
--> /path/to/file has more copies than required by current 
+-> /path/to/file has more copies than required by current ruleset
    deleting from {disk1}
    deleting from {disk2}
 - space is used in an optimus way
+```
 
+### Stats
+```
 $ joinfs stats
 -> disk1 has 10GB (80% used) with 232 files
 -> disk2 has 25GB (80% used) with 232 files
 -> disk3 has 5GB  (10% used) with 23 files
 -> disk4 is missing
+```
 
+### Balancing
+```
 $ joinfs set balance=size
 $ joinfs set balance=files
 $ joinfs set balance=percentaje
@@ -48,13 +66,19 @@ balance policy is 'size'
 -> moving path/to/file3 from {disk1} to {disk2}
 -> moving path/to/file4 from {disk1} to {disk2}
 -> no more change can make the balance smaller
+```
 
+### Adding and removing volumes
+```
 $ joinfs add    /path/to/disk-one /path/to/new/disk
 -> disk added to joinfs
 $ joinfs remove /path/to/disk-one /path/to/old/disk
 -> deleting joinfs rules:
 	-> disk: {disk}, deprecated: true
+```
 
+### Redundancy Rules
+```
 $ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-two
 $ joinfs rule add /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-three
 $ joinfs rule add /path/to/disk-one --pattern=*.avi --ncopies=1
@@ -64,3 +88,4 @@ $ joinfs rule add /path/to/disk-one --disk=disk2 --deprecated
 $ joinfs rule list /path/to/disk-one
 $ joinfs rule del  /path/to/disk-one --ruleno 4
 $ joinfs rule del /path/to/disk-one --pattern=*.avi --at-least-a-copy-in disk-two
+```
