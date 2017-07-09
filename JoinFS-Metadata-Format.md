@@ -1,6 +1,8 @@
 # /.joinfs.metadata
+The following file should be the same in every JoinFS volume. The `uniqid` is the same for the whole JoinFS set.
 ```
 {
+  'uniqid': '456e1ae43787172db0e5e05ecbeeb41847e3354e6dd4f30fe9854bddf22d5a12',
   'disks': [
     {
       'cname': 'disk1',
@@ -28,9 +30,8 @@
 ```
 
 # /.joinfs.uniqid
-a one line text file with a uniq id, i.e. sha256:
+a one line text file with a uniqid for this particular volume:
 `8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87`
 
-
 # /.joinfs.lock
-A simple lock file so a JoinFS is not mounted twice at the same time.
+A simple lock file so a JoinFS set is not mounted twice at the same time.
