@@ -35,4 +35,4 @@ a one line text file with a uniqid for this particular volume:
 `8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87`
 
 # /.jbov.lock
-A simple lock file so a JoinFS set is not mounted twice at the same time.
+A simple lock file so a JBOV set is not mounted twice at the same time.
