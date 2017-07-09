@@ -1,5 +1,5 @@
 # The Problem
-After years, I have built a big collection of hard disks, neither ZFS or X-Raid will be useful for building a redundant storage, given all of them are mostly of different sizes. Neither, I don't want to plug all of them at the same time. Still, I would like to have a redundant storage for my data-hoarding hobby. I'm not interested in high specs but more of a simple long-term solution using 'of the shelf' spares.
+During years I have built a collection of hard disks, unfortunately, neither ZFS or X-Raid would be useful for building a redundant storage; most of them are of a different size. Also, I don't want/can plug/mount all of them at the same time. I would like to have some sort of redundant storage for my data-hoarding hobby. I'm not interested in high specs but more of a simple long-term solution using already available disks.
 
 # Alternatives
 _You can skip to the next section, the following considers alternative solutions._
@@ -10,9 +10,9 @@ _You can skip to the next section, the following considers alternative solutions
 * Use BTFS... Well, yes... when it becomes stable ([status](https://btrfs.wiki.kernel.org/index.php/Status) page).
 * Use [CEPH](http://ceph.com), GFS, [Lustre](http://lustre.org)... All of them are not trivial to maintain, i.e. Adding or removing storage requires planning, most of the times you require a few servers, all the disks have to be online, etc.
 
-# The simple (Lazy?) solution
+# The (Lazy?) solution
 
->  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in different volumes, based on rules.
+>  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in different volumes, based on user defined set of rules.
 
 a visual example:
 
