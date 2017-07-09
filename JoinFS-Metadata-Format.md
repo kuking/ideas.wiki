@@ -2,6 +2,7 @@
 The following file should be the same in every JoinFS volume. The `uniqid` is the same for the whole JoinFS set.
 ```
 {
+  'cname': 'vault',
   'uniqid': '456e1ae43787172db0e5e05ecbeeb41847e3354e6dd4f30fe9854bddf22d5a12',
   'disks': [
     {
