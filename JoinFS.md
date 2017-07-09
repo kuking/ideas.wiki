@@ -17,16 +17,16 @@ _You can skip to the next section, the following considers alternative solutions
 a visual example:
 
 ```
-{vol1} +-movie-1.avi + {vol2}
-       |-movie-2.avi + {vol2}
-       \-openbsd.iso + {vol3}
+{vol1} +-movie-1.avi
+       |-movie-2.avi
+       \-openbsd.iso
 
-{vol2} +-movie-1.avi + {vol1}
-       |-movie-2.avi + {vol1}
-       \-debian.iso  + {vol3}
+{vol2} +-movie-1.avi
+       |-movie-2.avi
+       \-debian.iso
 
-{vol3} +-openbsd.iso + {vol1}
-       \-debian.iso  + {vol2}
+{vol3} +-openbsd.iso
+       \-debian.iso
 ```
 Unified filesystem will show:
 ```
