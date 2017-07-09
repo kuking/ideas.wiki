@@ -12,7 +12,7 @@ _You can skip to the next section, the following considers alternative solutions
 * Use BTFS... Well, yes... when it becomes stable ([status](https://btrfs.wiki.kernel.org/index.php/Status) page).
 * Use [CEPH](http://ceph.com), GFS, [Lustre](http://lustre.org)... All of them are not trivial to maintain, i.e. Adding or removing storage requires planning, most of the times you require a few servers, all the disks have to be online, etc.
 
-# The (Lazy?) solution [#solution]
+# The (Lazy?) solution
 
 >  Join a bunch of standard volumes (i.e. ext4, exFAT, etc) together and present them as one filesystem; redundancy is achieved by maintaining copies of the files in multiple volumes, based on user defined set of rules. Disks don't need to be online all at the same time.
 
