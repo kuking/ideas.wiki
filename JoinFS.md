@@ -53,7 +53,7 @@ So, to put it simple, the files are spread in different volumes. The redundancy 
 * Synchronisation is not transparent (actually a feature!)
 * No snapshots, no compression, no encryption. All these features are left to the underlying volume.
 
-# Only Two Moving Parts: a Fuse module and a command line tool
+# Only Two Moving Parts
 
 ## Fuse Module
 It is an optional module that can be used to mount all the volumes together, and see an joined representation.
@@ -62,4 +62,6 @@ But, given that the joinfs can be partially mounted, it does not force consisten
 
 ## the joinfs command line tool
 It can be used to set rules, and more importantly, to verify and enforce redundancy rules. Because JoinFS can be partially mounted, this is a way to manually trigger the de-duplication. [see the command line examples here|joinfs:sh]
-The redundancy is meant to be enforced when all the volu
+
+# Feedback welcome
+email, chat, me. Thanks for reading!
