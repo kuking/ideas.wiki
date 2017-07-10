@@ -13,7 +13,7 @@ The following file should be the same in every JBOV volume. The `uniqid` is the 
     {
         "cname": "disk2",
         "uniqid": "ds29e7e4b0be83923215fca601d3fffffda51351d61f00213ab15e6a664faf87",
-        "last-mount-point': "/volumes/disk2"
+        "last-mount-point": "/volumes/disk2"
     }
   ],
   "rules": [
