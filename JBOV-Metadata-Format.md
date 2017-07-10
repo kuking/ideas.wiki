@@ -20,7 +20,7 @@ The following file should be the same in every JBOV volume. The `uniqid` is the 
       {"pattern": "*.avi", "at-least-a-copy-in": "disk2"},
       {"pattern": "*.avi", "at-least-a-copy-in": "disk3"},
       {"pattern": "*.avi", "ncopies": 1},
-      {"pattern": "*.txt", "ncopies": '*'},
+      {"pattern": "*.txt", "ncopies": "*"},
       {"disk": "disk2", "deprecated": true}
   ],
   "deleted": {
