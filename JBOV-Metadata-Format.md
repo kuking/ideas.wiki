@@ -23,10 +23,10 @@ The following file should be the same in every JBOV volume. The `uniqid` is the 
       {"pattern": "*.txt", "ncopies": '*'},
       {"disk": "disk2", "deprecated": true}
   ],
-  "deleted": [
+  "deleted": {
     "/one-file": { "ts": 1234, "pending": ["disk1", "disk2"]},
     "path/to/other": {"ts": 34343, "pending": ["disk3"]}
-  ]		
+  }		
 }
 ```
 
