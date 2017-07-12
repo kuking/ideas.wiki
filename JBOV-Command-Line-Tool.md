@@ -91,12 +91,14 @@ balance policy is 'size'
 
 ### Adding and removing volumes
 ```
-$ jbov add  jbov_name /path/to/new/disk vol_name
+$ jbov vol add /path/to/a/jbov/volume vol_name:/path/to/new/vol
 -> volume {vol_name:~38a8ebf651:/mnt/vol3} added to {jbov_name:~4d4a:/mnt/jbov}
 
-$ jbov remove vol_name | $ jbov remove ~38a8ebf651 | $ jbov remove /mnt/vol3
+$ jbov vol del /path/to/a/jbov/volume [vol_name|~38a8ebf651|/path/to/volume]
 -> volume {vol_name:~38a8ebf651:/mnt/vol3} deleted from {jbov_name:~4d4a:/mnt/jbov}
 -> jbov sync is likely required.
+
+$ jbov vol deprecate /path/to/volume
 ```
 
 ### Redundancy Rules
@@ -105,7 +107,6 @@ $ jbov rule add jbov_name  --pattern=*.avi --at-least-a-copy-in disk2
 $ jbov rule add /mnt/a_vol --pattern=*.avi --at-least-a-copy-in disk3
 $ jbov rule add /mnt/jbob  --pattern=*.avi --ncopies=1
 $ jbov rule add jbov_name  --pattern=*.txt --ncopies=*
-$ jbov rule add jbov_name  --volume=disk4 --deprecated
 
 $ jbov rule list jbov_name
 
