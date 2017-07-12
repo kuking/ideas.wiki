@@ -105,7 +105,7 @@ $ jbov rule add jbov_name  --pattern=*.avi --at-least-a-copy-in disk2
 $ jbov rule add /mnt/a_vol --pattern=*.avi --at-least-a-copy-in disk3
 $ jbov rule add /mnt/jbob  --pattern=*.avi --ncopies=1
 $ jbov rule add jbov_name  --pattern=*.txt --ncopies=*
-$ jbov rule add jbov_name  --disk=disk4 --deprecated
+$ jbov rule add jbov_name  --volume=disk4 --deprecated
 
 $ jbov rule list jbov_name
 $ jbov rule del  jbov_name  --ruleno 4
