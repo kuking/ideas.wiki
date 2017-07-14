@@ -3,16 +3,16 @@ The following file should be the same in every JBOV volume. The `uniqid` is the 
 ```
 {
   "cname": "vault",
-  "uniqid": "456e1ae43787172db0e5e05ecbeeb41847e3354e6dd4f30fe9854bddf22d5a12",
+  "uniqid": "JBOV:456e1ae43787172db0e5e05ecbeeb41847e3354e6dd4f30fe9854bddf22d5a12",
   "last-mount-point": "/volumes/vault",
   "disks": {
     "cname_disk1": {
-      "uniqid": "8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87",
+      "uniqid": "VOL:8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87",
       "last-mount-point": "/volumes/disk1",
       "deprecated": true
     },
     "disk2": {
-        "uniqid": "ds29e7e4b0be83923215fca601d3fffffda51351d61f00213ab15e6a664faf87",
+        "uniqid": "VOL:ds29e7e4b0be83923215fca601d3fffffda51351d61f00213ab15e6a664faf87",
         "last-mount-point": "/volumes/disk2"
     }
   },
@@ -31,7 +31,7 @@ The following file should be the same in every JBOV volume. The `uniqid` is the 
 
 # /.jbov.uniqid
 a one line text file with a uniqid for this particular volume:
-`8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87`
+`JBOV:8229e7e4b0be83923215fca601d3fe20fda51351d61f00213ab15e6a664faf87`
 
 # /.jbov.lock
 A simple lock file so a JBOV set is not mounted twice at the same time.
