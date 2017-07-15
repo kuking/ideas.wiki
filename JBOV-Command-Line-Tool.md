@@ -11,7 +11,7 @@ $ jbov create jbov_name vol1_name:/mnt/vol1 vol2_name:/mnt/vol2 [...]
 
 ### Mounting:
 ```
-$ jbov mount /mnt/stash /path/to/one-volumen /path/to/another-volumen
+$ jbov mount /mnt/stash /path/to/one-volumen /path/to/another-volumen [...]
 online /path/to/disk1  {Hitachi_2TB:~423ae9c8bf}
 online /path/to/disk2  {Seagate_1TB:~8229e7e4b0}
 online /path/to/disk3  {Portable1TB:~be83923215}
