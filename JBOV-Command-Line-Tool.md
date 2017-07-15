@@ -11,16 +11,18 @@ $ jbov create jbov_name vol1_name:/mnt/vol1 vol2_name:/mnt/vol2 [...]
 
 ### Mounting:
 ```
-$ jbov mount /path/to/one-of-the-volumes /mnt/stash
+$ jbov mount /mnt/stash /path/to/one-volumen /path/to/another-volumen
 online /path/to/disk1  {Hitachi_2TB:~423ae9c8bf}
 online /path/to/disk2  {Seagate_1TB:~8229e7e4b0}
 online /path/to/disk3  {Portable1TB:~be83923215}
 offline /path/to/disk4  {Old512GB:~ca601d3fe2}
-```
+
+Some of the volumes for this jbov could not be found; if they are available in another path, please provide it as argument.  ```
+The tool will automatically scans for mounted devices if a volume is missing.
 
 ### Checking:
 ```
-$ jbov check
+$ jbov fsck
 {vol1} metadata ok
 {vol2} metadata ok
 {vol3} metadata was outdated, updated.
@@ -41,6 +43,7 @@ $ jbov sync
    copying from {vol1} to {vol2}
 -> /path/to/file has a copy in {vol4} but disk is deprecated
    copying from {vol4} to {vol3}
+-> /path/to/extra-copy has more copies than required. Would be deleted if called with -d.
 - all files are sync now
 ```
 
@@ -51,24 +54,13 @@ $ jbov delete a-file-inside-a-volume-or-wihtin-fuse
 ```
 This command will remember that the file should not be recovered from other volumes copies. 
 
-### Cleaning
-Not sure if this makes sense... TBD.
-The only command that will delete files.
-```
-$ jbov clean
--> /path/to/file has more copies than required by current ruleset
-   deleting from {vol1}
-   deleting from {vol2}
-- space is usage is optimal
-```
-
 ### Stats
 ```
 $ jbov stats -d
--> {vol1:Hitachi_2TB:~423ae9c8bf:/mnt/vol1} has 10GB (80% used) with 232 files
--> {vol2:Seagate_1TB:~8229e7e4b0:/mnt/vol2} has 25GB (80% used) with 232 files
--> {vol3:Portable1TB:~be83923215:/mnt/vol3} has 5GB  (10% used) with 23 files
--> {vol4:Old512GB:~ca601d3fe2} is offline
+-> {vol1:~423ae9c8bf:/mnt/vol1} has 10GB (80% used) with 232 files
+-> {vol2:~8229e7e4b0:/mnt/vol2} has 25GB (80% used) with 232 files
+-> {vol3:~be83923215:/mnt/vol3} has 5GB  (10% used) with 23 files
+-> {vol4:~ca601d3fe2} is offline
 
 With the online devices, the redundancy rules are satisfied for 98% of the files. (Use -d for more details.)
 -> path/to/file.mkv ncopies rule not satified (expected 2, has 1)
