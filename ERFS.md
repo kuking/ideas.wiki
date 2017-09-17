@@ -33,4 +33,4 @@ sshfs -o uid=1000,gid=1000,idmap=user host:/home/ed/sshfs /home/ed/tmp/sshfs
 encfs /home/ed/tmp/sshfs/encfs /home/ed/tmp/une
 ```
 That actually works. But apparently encfs is not 'up to standards': https://defuse.ca/audits/encfs.htm
-But there are hopes to be fixed: https://github.com/vgough/encfs/labels/2.x%20candidate
+But there are hopes it will be fixed: https://github.com/vgough/encfs/labels/2.x%20candidate
