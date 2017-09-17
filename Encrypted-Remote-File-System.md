@@ -25,4 +25,3 @@ Files are stored encrypted in the non-trusted remote server, the key is always k
 $ erfs mount user@remote.not.trusted.com:/path/to/vol /mnt/local
 $ erfs umount /mnt/local
 ```
-
