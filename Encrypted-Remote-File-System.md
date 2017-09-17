@@ -1,7 +1,7 @@
 # Problem
 Dubious cloud providers, compromised boxes, sensible 'hot' and 'live' data. A server can store and retrieve files without really having to decode its contents, indexing and accessing does not requires understanding what it is inside the file.
 
-Cloud storage providers require accounts, and some level of trust in 3rd parties, either people or software, or both.
+Cloud storage providers require accounts, and some level of trust in 3rd parties, either people or software, or both. This is more than we feel comfortable with.
 
 # Solution
 SSHFS + Local Encryption. Similar to what ecryptfs does locally.
