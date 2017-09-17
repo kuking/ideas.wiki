@@ -25,3 +25,12 @@ Files are stored encrypted in the non-trusted remote server, the key is always k
 $ erfs mount user@remote.not.trusted.com:/path/to/vol /mnt/local
 $ erfs umount /mnt/local
 ```
+
+
+# Alternatives
+```
+sshfs -o uid=1000,gid=1000,idmap=user host:/home/ed/sshfs /home/ed/tmp/sshfs
+encfs /home/ed/tmp/sshfs/encfs /home/ed/tmp/une
+```
+That actually works. But apparently encfs is not 'up to standards': https://defuse.ca/audits/encfs.htm
+But there are hopes to be fixed: https://github.com/vgough/encfs/labels/2.x%20candidate
