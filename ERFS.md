@@ -21,12 +21,10 @@ Files are stored encrypted in the non-trusted remote server, the key is always k
 - Using ssh to establish a session, then switching to udp/tdp a la mosh. It would make a nice roaming filesystem.
 - Filling gaps with current tools, i.e. encfs over sshfs.
 - Make it ultra secure at the expense of space: 1 mac per block, derived keys per folder, so no master-key is reused in everything. This also makes it easy to change passwords, only need to re-encrypt the folder-password.
+- Client can go an extra mile in warranting integrity i.e. be proactive on server-side misbehavior, both at server and filesystem level.
 
 # Threats
 - Make crypto-fundamentalists angry ... they are always angry anyway. Everything is provided with good-effort trying to do the best, open to constructive critics.
-
-# Filling weaknesses gap
-- Integrity can be guaranteed from the client size, file deletions or changes can be detected, misbehaving server-side software can be detected and stop.
 
 # Usage examples
 ```
